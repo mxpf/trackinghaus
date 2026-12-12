@@ -8,7 +8,7 @@ Trackinghaus gives you one useful observation about how your writing was read, w
 
 ## What the report tells you
 
-The weekly reading compares the latest seven days with the seven before them. When something clear stands out, it offers a short observation and the counts behind it. On a quiet week, it simply gives the totals.
+The weekly reading compares the latest seven days with the seven before them. When something clear stands out, it offers a short observation and the counts behind it. Otherwise, it gives the totals.
 
 The chart shows daily reads. **Reading by piece** shows the change for individual pages with reads in the current period. You can also receive the weekly reading by email on Mondays.
 
