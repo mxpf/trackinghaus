@@ -14,9 +14,11 @@ See how it works on Thinkinghaus. [Weekly reading](https://trackinghaus-alpha.ve
 
 ## What it counts
 
-The tracker counts eligible page loads as reads. It sends the page path and title, a broad source category (direct, search, social, or referral), and whether the browser has visited before. The browser skips repeat loads of the same page within the same session and UTC day when session storage is available. The tracker respects Global Privacy Control and Do Not Track. [Tracker code](./public/tracker.js)
+The tracker counts eligible page loads as reads. It sends the page path and title, a broad source category (direct, search, social, or referral), and whether this browser had visited before the current tab session began. A second page in a first session still counts as new. A fresh tab with separate session storage can count as returning. If storage is unavailable, the tracker reports no prior visit. Earlier totals retain the old counting method. The browser skips repeat loads of the same page within the same session and UTC day when session storage is available. The tracker respects Global Privacy Control and Do Not Track. [Tracker code](./public/tracker.js)
 
 In the weekly reading, **No external source recorded** includes clicks within the publication and page loads where the browser did not provide a source.
+
+The collector checks the origin and event format. A client that imitates a browser can still submit plausible events. Treat counts as estimates.
 
 The server adds each accepted read to the day’s totals for that page and source. The tracker leaves visitor IDs, query strings, URL fragments, and the full referring URL out of the data it sends. Trackinghaus keeps no IP addresses, visitor profiles, or individual reading histories. [Database schema](./db/schema.sql)
 

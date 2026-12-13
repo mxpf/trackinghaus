@@ -123,3 +123,14 @@ test("weekly cron exits cleanly when email is not enabled", async () => {
     },
   );
 });
+
+test("collector rejects malformed and oversized events without relying on content length", async () => {
+  await withEnvironment({ TRACKINGHAUS_SITE_KEY: "demo", TRACKINGHAUS_ALLOWED_ORIGINS: "https://example.test", DATABASE_URL: undefined }, async () => {
+    const event = {site: "demo", path: "/", title: "Page", source: "direct", returning: false};
+    for (const [body, expected] of [["null", 400], [{...event, returning: "true"}, 400], [{...event, title: "é".repeat(2100)}, 413], [JSON.stringify(event).padEnd(4100), 413]]) {
+      const response = responseMock();
+      await collect({ method: "POST", headers: {origin: "https://example.test"}, body }, response);
+      assert.equal(response.statusCode, expected);
+    }
+  });
+});

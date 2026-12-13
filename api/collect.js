@@ -49,7 +49,13 @@ export default async function handler(request, response) {
   if (contentLength > 4096) return json(response, 413, { error: "payload_too_large" });
 
   try {
+    const payload = typeof request.body === "string" ? request.body : JSON.stringify(request.body ?? {});
+    if (Buffer.byteLength(payload) > 4096) return json(response, 413, { error: "payload_too_large" });
     const body = parseBody(request);
+    if (!body || typeof body !== "object" || Array.isArray(body) ||
+        typeof body.returning !== "boolean" || typeof body.title !== "string") {
+      return json(response, 400, { error: "invalid_event" });
+    }
     const path = cleanPath(body.path);
     if (body.site !== siteKey() || !path || !ALLOWED_SOURCES.has(body.source)) {
       return json(response, 400, { error: "invalid_event" });

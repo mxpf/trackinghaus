@@ -24,8 +24,17 @@
 
   let returning = false;
   try {
-    returning = window.localStorage.getItem(seenKey) === "1";
-    window.localStorage.setItem(seenKey, "1");
+    // Preserve the classification from the first page in this tab session.
+    const sessionKey = seenKey + ":before-session";
+    const saved = window.sessionStorage.getItem(sessionKey);
+    if (saved === null) {
+      const priorVisit = window.localStorage.getItem(seenKey) === "1";
+      window.sessionStorage.setItem(sessionKey, priorVisit ? "1" : "0");
+      window.localStorage.setItem(seenKey, "1");
+      returning = priorVisit;
+    } else {
+      returning = saved === "1";
+    }
   } catch {
     // Returning status simply remains false when local storage is unavailable.
   }
